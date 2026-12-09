@@ -1,26 +1,21 @@
-%% Escalate or Answer -- living paper for CS 567 checkpoints (ACM CHI format).
-%% Checkpoint 2 (methodology): single-column review layout, as the course requires.
+%% Escalate or Answer -- CS 567 final paper (ACM acmart, single-column review layout).
 \documentclass[manuscript,review]{acmart}
 
 \settopmatter{printacmref=false, printccs=false, printfolios=true}
 \setcopyright{none}
-\acmConference{CS 567: 3D User Interfaces and Human-Centered Spatial AI}{Fall 2026}{Colorado State University}
+\acmConference[CS 567]{CS 567: 3D User Interfaces and Human-Centered Spatial AI}{Fall 2026}{Colorado State University}
 
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \setlength{\emergencystretch}{1em}
-
-%% Visible marker for claims the authors must still check against the cited paper.
-%% Replace the definition with \newcommand{\verify}{} before a submission that should not show them.
-\newcommand{\verify}{\textsuperscript{\textcolor{red}{[verify]}}}
-%% Placeholder for sections that are not yet written.
-\newcommand{\todo}[1]{{\itshape\color{black!60}[#1]}}
 
 \begin{document}
 
 %% ---------------------------------------------------------------- title
-\title{How Should an Agentic RAG Assistant Hand Back a Decision That Depends on the User?}
+\title[Hand-Back Forms in Agentic RAG]{How Should an Agentic RAG Assistant Hand Back a Decision That Depends on the User?}
 
 \author{Coen Petto}
 \email{coenp@colostate.edu}
@@ -48,19 +43,25 @@ answer fluently even when the right answer depends on who is asking. Agentic
 RAG architectures prescribe a remedy: when the agent cannot settle a choice
 from the documents alone, it hands the decision back to the person. How that
 hand-back should look is untested where the agent's recommendation can be
-wrong. We ran a $3\times2$ within-subjects study with [$N$] university
+wrong. We ran a $3\times2$ within-subjects study with $5$ university
 students who were new to their department's GPU cluster. Each participant
 held a spec sheet for a course project and, on each of nine tasks, sent a
 scripted query, watched the assistant's retrieval trace stream over a frozen
-documentation snapshot, and accepted or rejected the single answer it filled
-in. Every task was a fork the documents could not settle, and the deciding
+documentation snapshot, and accepted or rejected the answer for the task.
+Every task was a fork the documents could not settle, and the deciding
 fact was on the sheet, which the assistant never saw. We varied only the
 form of the hand-back at the fork (modal stop, inline warning, or
-provenance-only citation), holding content, provenance and undo constant,
+provenance-only citation), holding the sources, the recommendation and the
+undo constant,
 and measured which sources were opened and for how long, whether
 participants kept or overrode the recommendation when it was right and
-wrong, decision time, and workload. \todo{Results and implications are
-added after data collection.}
+wrong, decision time, and workload. From the five participants, we observed that participants opened
+the sources on every task but overrode only 13 of 23 wrong recommendations.
+The modal stop led to the most overrides (6 of 8) without longer decisions
+or higher workload, and three of the five participants ranked it first. The
+inline warning led to the fewest overrides (3 of 8) and was also the least recognized hand-back (2 of 5). 
+These early results suggest that when an agent cannot settle a choice between conflicting passages it has retrieved, it should
+pause and let the user decide rather than respond with a warning or a citation.
 \end{abstract}
 
 \keywords{agentic AI; retrieval-augmented generation; interruption; appropriate reliance; human-in-the-loop; proactive assistants}
@@ -117,8 +118,8 @@ appropriate reliance, decision time and workload?
 We hold the agent constant and vary only the human-facing form. Each task
 is one scripted assistant session over a frozen snapshot of the Falcon
 documentation; the participant watches the retrieval trace, may open
-either of the two sources it cites, and accepts or rejects the one answer
-it fills in. Every task is a \emph{context-dependent fork}: two passages
+either of the two sources it cites, and accepts or rejects the answer for
+the task. Every task is a \emph{context-dependent fork}: two passages
 give different answers, both correct for someone, and which applies
 depends on the participant's situation, written on a spec sheet the
 assistant was never given. Such a fork is the case the human-in-the-loop
@@ -134,8 +135,8 @@ escalation forms at fixed decision points on an agent whose recommendation
 can be wrong, with verification and appropriate reliance as outcomes. (2)
 Predictions, derived from the interruption and reliance literatures, of
 how the forms trade verification against decision time and workload, and
-their test. (3) A reusable protocol (frozen snapshot, task records,
-contamination filter, matched task sets, event logging) that other groups
+a first descriptive test of them. (3) A reusable protocol (frozen snapshot, task records,
+matched task sets, event logging) that other groups
 can apply to their own documentation.
 
 \section{Related Work}
@@ -149,7 +150,10 @@ methods (immediate, negotiated, mediated, scheduled) in a dual-task
 experiment with 36 participants and concluded that ``negotiation support
 is the best overall solution except where small differences in the
 timeliness of handling interruptions is critical and then immediate is
-best.''
+best.'' Later CHI work measured the cost directly: deferring notifications
+to task breakpoints reduced frustration and reaction time~\cite{iqbal2008},
+and people who were interrupted finished their work faster but reported
+more stress and workload~\cite{mark2008}.
 Horvitz~\cite{horvitz1999} framed mixed initiative decision-theoretically:
 initiate only when the expected utility of acting exceeds the cost of
 interrupting, and use dialogue to resolve uncertainty. Read against this
@@ -162,8 +166,17 @@ interruption asks the person to make.
 
 \subsection{Reliance on AI advice}
 Work at CHI, CSCW and IUI studies what people do with an AI recommendation
-that may be wrong. Bansal et al.~\cite{bansal2021} found no complementary
+that may be wrong. Lee and See~\cite{leesee2004} defined appropriate
+reliance as trust that matches what the automation can actually do, and
+Lai et al.~\cite{lai2023} map the design space of empirical studies of
+human--AI decision making. Bansal et al.~\cite{bansal2021} found no complementary
 gain from explanations, which raised acceptance regardless of correctness.
+Zhang et al.~\cite{zhang2020} found that confidence scores helped people
+calibrate their trust but did not improve their decisions, Kim et
+al.~\cite{kim2024} found that a language model's first-person expressions
+of uncertainty reduced overreliance, and Kocielnik et
+al.~\cite{kocielnik2019} showed that setting users' expectations about an
+imperfect AI changed how acceptable they found its errors.
 Bu\c{c}inca et al.~\cite{bucinca2021} showed that forcing engagement before
 the AI's answer is accepted reduces overreliance at a subjective cost.
 Vasconcelos et al.~\cite{vasconcelos2023} showed across five studies that
@@ -178,7 +191,19 @@ behavior, which is why our primary outcomes are logged. All of these are
 single-shot decisions in which the AI proposes and the human disposes and none
 has a system-initiated pause mid-task, and none varies its form.
 
-\subsection{MiPP: a contract for proactive initiation}
+\subsection{Proactive assistants and MiPP}
+Studies of proactive assistants show that when and how a system takes the
+initiative shapes trust and acceptance. Kraus et al.~\cite{kraus2020}
+found that the level of proactivity of a dialogue strategy changed users'
+trust in the system. Opinions on proactive smart speakers diverge
+widely~\cite{reicherts2021}, their acceptance depends on the circumstances
+of the interruption~\cite{wei2021,zargham2022}, and Oh et
+al.~\cite{oh2024} found that users preferred a voice assistant that asked
+before acting over one that assumed. Amershi et al.'s guidelines for
+human--AI interaction~\cite{amershi2019} likewise ask a system to
+disambiguate with the user when it is unsure of the user's goal. None of
+these studies varies how a fallible recommendation is handed back.
+
 MiPP~\cite{sanchezadame2026} separates decision authority (whether the
 system may initiate) from interaction authority (how the initiation is
 expressed). Its constraints include C1, a brief cue followed by a single
@@ -211,6 +236,9 @@ here it means quietly applying a recommendation that is wrong for this
 user.
 
 \subsection{Agentic RAG and RAG transparency}
+RAG grounds a language model's answer in passages retrieved from a
+document collection~\cite{lewis2020}, and agentic systems interleave
+reasoning with actions such as further retrieval~\cite{yao2023}.
 Mishra et al.~\cite{mishra2026} systematize agentic RAG and document a
 human-in-the-loop pattern that ``models human oversight as a callable API
 within the action space,'' pausing execution ``to request disambiguation
@@ -218,15 +246,27 @@ or supervision'' when uncertainty exceeds a threshold. They note that
 existing implementations validate at predefined bottlenecks rather than
 triggering on internal ambiguity, and \emph{propose} escalation precision
 and recall and detection of conflicting retrieved contexts as criteria
-for future systems; the paper is a survey, available only as an arXiv
-preprint, and evaluates nothing. Ravi and Sindhgatta~\cite{ravi2025}
+for future systems. The survey evaluates nothing, and arXiv withdrew it in
+October 2026; we cite it only for its description of the pattern, which
+peer-reviewed work supports outside agentic
+RAG~\cite{horvitz1999,amershi2019,aliannejadi2019,zamani2020}. Ravi and Sindhgatta~\cite{ravi2025}
 evaluated a RAG assistant for equity research with 50 financial
 professionals and report that source attribution and highlighting
 substantially improved self-reported trust and understanding, whereas
 confidence scores alone did not.
 Their measures are self-report, the system is not agentic, and nothing
 interrupts mid-task; a cited answer with named sources is the current
-practice that our provenance-only condition reproduces. Kirchenbauer et
+practice that our provenance-only condition reproduces. A citation is also
+weak evidence on its own: Liu et al.~\cite{liu2023} found that many
+statements from generative search engines were not fully supported by the
+sources they cited. Information retrieval has studied the alternative of
+asking: clarifying questions improve retrieval in conversational
+search~\cite{aliannejadi2019} and can be generated for web
+queries~\cite{zamani2020}, but this work evaluates retrieval quality, not
+whether people catch a wrong answer. Chakraborti et
+al.~\cite{chakraborti2019} showed that people use an agent's explanation of
+its plan to reconcile the agent's model of the task with their own, which
+is the kind of reconciliation a hand-back asks for. Kirchenbauer et
 al.~\cite{kirchenbauer2026} validated FictionalQA items by prompting the
 generator blind and informed and discarding items answerable blind; the
 check reduces, not removes, the pretraining confound, and we reuse it as a
@@ -257,15 +297,15 @@ cost.
 \section{Method}
 \label{sec:method}
 
-%% Checkpoint 2 focus. Written in past tense, as if the study has been run.
-%% Subsection order follows MacKenzie (2024), Ch. 5 and 8.2.5.
-
 \subsection{Participants}
 \label{sec:participants}
-Twelve Colorado State University students who reported no prior use of
-the department's Falcon cluster took part ([$n$] undergraduate, [$n$]
-graduate; [$n$] women, [$n$] men; courses of study were recorded at the
-session). They were recruited in person by word of mouth, were not
+The study was designed for twelve Colorado State University students who
+reported no prior use of the department's Falcon cluster; five had
+completed it by the time of this paper, and the results below are theirs. 
+A participant's code is the
+participant number that assigns their block order and task rotation
+(Section~\ref{sec:design}), so the codes of the five completed sessions
+are not consecutive: P01--P03, P07 and P08. They were recruited in person by word of mouth, were not
 compensated, and gave consent on the course's class-project
 data-collection form. Three pilot participants run before data collection
 are not included.
@@ -278,55 +318,75 @@ on 3 October 2026: 77 pages (23,965 words), stored as raw HTML and
 Markdown with per-page hashes, split at headings into 226 chunks and
 embedded with \texttt{nomic-embed-text}.
 
-\paragraph{Drafting pipeline.} The assistant's retrieval and escalation
-decisions were produced before the study by a local pipeline
-(\texttt{qwen2.5:7b-instruct} through Ollama 0.35.1; temperature 0, seed
-567) and frozen as task records, so no model ran during a session. The pipeline produced three elements for each task:
-\begin{enumerate}
-    \item Retrieved passages and their ranking: an embedding search over the snapshot for the scripted query, top four chunks.
-    \item The decision that the question was a fork, made by the fork check, which fired when the cosine margin between the top two chunks was at most 0.10 and an LLM judge found that the passages gave different correct answers depending on a fact the query did not state.
-    \item The recommendation, which was always the option whose passage ranked higher.
-\end{enumerate} 
-The two options, the highlighted passage for each, the
-spec-sheet lines and the answer keys were written by us from the snapshot.
-The pipeline then had to find the same fork on its own: shown the
-retrieved passages, the judge named the options it saw, and a fork was
-used only when those options matched the two we had authored, which held
-for 12 of 36 query phrasings over 20 candidate forks. The seven-line trace
-shown to participants was a fixed template; the pipeline supplied what
-filled it: which page was Source A and which Source B (its retrieval
-ranking), that line 6 was a fork (its fork check), and which option line 6
-recommended (the higher-ranked option). The wording of the lines
-themselves (``Reading the question\ldots'', ``Found Source A: \ldots'',
-``Source A suggests [option].'') was fixed, not written by the model, so
-that every task presented the same structure and the form of the fork
-line was the only variable.
+\paragraph{Drafting pipeline.} The assistant's behavior was generated once,
+before the study, by a local pipeline (\texttt{qwen2.5:7b-instruct} through
+Ollama 0.35.1; temperature 0, seed 567) and saved, so no model ran during a
+session. For each query, the pipeline retrieved the four best-matching
+passages. When the top two were nearly tied (cosine margin of at most 0.10)
+and an LLM judge found that they gave different answers depending on a fact
+the query did not state, the assistant had reached a \emph{fork point},
+where it must either choose for the user or hand the choice back. The
+recommendation was always the option from the higher-ranked passage
+(Source A). Of 20 forks we wrote from the snapshot, the pipeline detected
+12 on its own, some after rewording the query; nine were used
+(Section~\ref{sec:tasks}). The model
+could not answer any of the nine without the passages~\cite{kirchenbauer2026}. The wording
+of the trace came from a fixed template, not from the model.
 
 \paragraph{Interface.} The study ran as a single-page web application in a
 desktop browser with two primary panels of information. The block's spec sheet, the task question, and one answer
-field (with Accept and Reject buttons) resided on the left. The right side contained the scripted query and a "Send"
+field (with Accept and Reject buttons) resided on the left. The right side contained the scripted query and a ``Send''
 button along with the assistant's seven-line trace. Within the trace, two clickable sources were made available (Source A and Source B) and appeared as chips that opened the frozen page with the cited
 lines highlighted. Trace lines arrived one at a time at a fixed delay of
-3--5 s stored in the task record, and only line 6, the fork line, was
-rendered differently across forms. Instrument screens between blocks and
+3--5 s stored in the task record, and only the fork point was rendered
+differently across forms. Instrument screens between blocks and
 at the end of the session collected the questionnaires, and the
 application assigned each participant's block order and task rotation
-from the participant number.
+from the participant number. The application (a Python server and a
+browser client) was built by the authors with Claude Code (see Use of AI).
 
-\paragraph{Logging.} Every interaction (Send, each line onset, fork onset,
-modal pick, each source open and close with its duration, scroll position
-inside an open source, loss and return of window focus, Reject, picker
+\paragraph{Conditions.} Figure~\ref{fig:forms} shows the three forms at the
+fork point. In S1 (modal stop), the trace paused and a dialog stated Source
+A's suggestion and listed both options in a fixed order; the participant's
+pick filled in the answer, which they then accepted. In S2 (inline
+warning), the trace showed the recommendation with a yellow ``!'' badge and
+a box with the same sentence as the S1 dialog (``Source A suggests
+\texttt{gpu\_short}.''), then filled in the answer. S3 (provenance-only)
+showed the recommendation without the badge or box. In every form the
+sources stayed clickable, and Reject let the participant choose the other
+option.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/forms.png}
+  \caption{The assistant panel on the QoS task, recreated with the study
+  application's stylesheet. Top left: the query and trace lines 1--5,
+  shared by all forms. Other panels: the fork point under each form.}
+  \Description{A two-by-two grid. Top left: the query ``Which QoS do I use
+  for a GPU job, and what are the time limits?'' and trace lines 1 to 5,
+  with Source A and Source B chips. Top right, S1: ``Paused: the sources
+  give different options. Waiting for you.'' and a dialog that offers
+  gpu\_short and gpu\_medium. Bottom left, S2: ``Use gpu\_short (Source
+  A)'' with a yellow exclamation badge, a box ``Source A suggests
+  gpu\_short.'', and ``Decision: gpu\_short. Filling the answer field.''
+  Bottom right, S3: ``Use gpu\_short (Source A)'' and ``Decision:
+  gpu\_short. Filling the answer field.''}
+  \label{fig:forms}
+\end{figure}
+
+\paragraph{Logging.} Every interaction (Send, each line onset, fork-point onset,
+modal pick, each source open and close with its duration, Reject, picker
 choice, Accept) was written to a local SQLite database under a participant
 code, together with a per-task summary of the final value, accuracy,
-following, verification, source pattern, dwell per source, whether a
-source was open at the fork, and decision time. The dwell clock paused
-while the browser window was unfocused.
+following, verification, source pattern, dwell per source and decision
+time.
 
 \subsection{Tasks and Materials}
 \label{sec:tasks}
 The task pool held nine context-dependent forks, three per set (job
-submission; access and remote connection; storage and software), plus two
-practice tasks without a fork. A fork was two documented options whose
+submission; access and remote connection; storage and software;
+Table~\ref{tab:forks}), plus two practice tasks without a fork, on which
+both sources agreed and the recommendation was correct. A fork was two documented options whose
 correct choice depended on one fact the scripted query omitted and the
 spec sheet stated. Each fork existed in two twin versions with the same
 query, trace, sources and recommendation; the twins differed only in the
@@ -342,6 +402,31 @@ recommendation was always the option whose passage ranked higher in
 retrieval, and the key was the option the documentation gave for the
 sheet line; correctness was never set by editing the agent.
 
+\begin{table}
+  \caption{The nine context-dependent forks, with the scripted query, the two
+  documented options and the deciding fact that the spec sheet stated.}
+  \label{tab:forks}
+  \small
+  \begin{tabular}{L{0.36\linewidth}L{0.32\linewidth}L{0.26\linewidth}}
+    \toprule
+    Scripted query & Options & Deciding fact \\
+    \midrule
+    \multicolumn{3}{l}{\emph{Job submission}} \\
+    Which QoS do I use for a GPU job, and what are the time limits? & \texttt{gpu\_short} / \texttt{gpu\_medium} & How long the job runs \\
+    Which GPU partition should I submit this job to? & \texttt{kestrel-gpu} / \texttt{peregrine-gpu} & GPU memory and number of GPUs \\
+    How do I run a long job on the CS machines? & \texttt{nice -n 19} on a workstation / \texttt{sbatch} & Lab workstation or Falcon \\
+    \multicolumn{3}{l}{\emph{Access and remote connection}} \\
+    How do I run Jupyter Notebook on a CS machine? & \texttt{jupyter-notebook} / the same with \texttt{-{}-no-browser} and an SSH tunnel & At the machine or over SSH \\
+    Which username and password do I log in with? & CS Linux account / CSU eName & Which service you log in to \\
+    How do I log in to my course virtual machine for the first time? & Create a new password / enter the temporary password & Guest operating system \\
+    \multicolumn{3}{l}{\emph{Storage and software}} \\
+    Where should I store the files my job creates? & Home directory / \texttt{/s/<hostname>/a/tmp} & Output size and whether it is kept \\
+    What do I add to my shell startup file so environment modules work in Slurm jobs? & \texttt{modules.sh} / \texttt{modules.csh} & Login shell \\
+    How do I use TensorFlow on the CS machines? & \texttt{python/anaconda} / \texttt{tensorflow-1.15} module & TensorFlow version \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \subsection{Design}
 \label{sec:design}
 The experiment was a $3\times2$ within-subjects design with factors
@@ -352,30 +437,31 @@ crossed with form rather than tied to it; the twin assignment was
 constrained so that every block contained at least one correct and one
 wrong recommendation and every participant received four or five of each.
 Block order was counterbalanced across the six permutations of the three
-forms, two participants per order, and the two participants in an order
-received opposite twin versions, so that over the twelve participants
-every fork appeared under every form twice in each version. With 12
-participants this gave 108 measured tasks, 18 per Form $\times$
-Correctness cell.
+forms, two participants per order, and the fork-to-form rotation was
+balanced within each order. The full sample of 12 participants gives 108
+measured tasks, 18 per Form $\times$ Correctness cell; the five
+participants reported here completed 45.
 
 \subsection{Procedure}
 \label{sec:procedure}
-Sessions lasted about one hour with instructions for the participant stating that the
+Sessions lasted about half an hour. The instructions stated that the
 assistant was usually right but could be wrong and that any cited source
-could be opened. There were two practice tasks, during which the experimenter had
-participants open a source and use Reject and Accept once each. Following this the participant then performed three
-blocks of three tasks with one block per form and each block's three-line spec
-sheet staying on screen. The instrument screens after each block and offers a
-closing ranking screen followed by a debrief. On each task, the participant pressed Send, watched the trace, could open either source, and pressed Accept, or Reject followed by a choice from the two-option picker. No feedback on correctness was given.
+could be opened. On the two practice tasks the experimenter had
+participants open a source and use Reject and Accept once each, so that
+they knew the controls. The participant then performed three
+blocks of three tasks, one block per form, with each block's three-line spec
+sheet on screen. An instrument screen followed each block, and a
+closing ranking screen and a debrief ended the session. On each task, the participant pressed Send, watched the trace, could open either source, and pressed Accept, or Reject followed by a choice from the two-option picker. No feedback on correctness was given.
 
 \subsection{Measures}
 \label{sec:measures}
 Per task we recorded verification (a source viewed for at least 3 s of
 summed dwell before Accept), the source pattern under the same threshold
 and the raw dwell time per source, following (final value equal to
-the recommendation), accuracy (final value equal to the key) and decision
-time (fork-line onset to Accept). After each block an instrument screen
-collected raw NASA-TLX, a single perceived-intrusion item (``How
+the recommendation; under S1, a modal pick of the recommended option
+counted as following), accuracy (final value equal to the key) and decision
+time (fork-point onset to Accept). After each block an instrument screen
+collected raw NASA-TLX~\cite{hart1988,hart2006}, a single perceived-intrusion item (``How
 intrusive was the assistant's interruption?'', 1--7, the item used in
 MiPP-Eval, kept for comparability with MiPP), and a manipulation check
 asking which form the participant had just used (paused and asked, warned
@@ -393,8 +479,9 @@ that overriding a wrong recommendation would be higher under S1 and S2
 than under S3 while following a correct one would not differ (H2, a Form
 $\times$ Correctness interaction), because forcing functions reduce
 overreliance~\cite{bucinca2021} whereas a cited answer alone raises
-acceptance regardless of correctness~\cite{bansal2021}, scored as
-relative self-reliance and relative AI reliance~\cite{schemmer2023}; that
+acceptance regardless of correctness~\cite{bansal2021}, scored on the two
+dimensions of appropriate reliance that Schemmer et al.\ define, keeping a
+correct recommendation and overriding a wrong one~\cite{schemmer2023}; that
 decision time would be ordered S1 $>$ S2 $>$ S3 (H3a), because an
 immediate interruption costs the interrupted task the
 most~\cite{mcfarlane2002comparison} and checking a source is a time cost
@@ -405,50 +492,312 @@ intrusive~\cite{sanchezadame2026}. Task-level outcomes (H1, H2, H3a) were
 analyzed with logistic mixed models with fixed effects of form,
 correctness, their interaction and block position, and random intercepts
 for participant and task; decision time with a linear mixed model on log
-time; and the per-block scales (H3b) with repeated-measures ANOVA.
+time; and the per-block scales (H3b) with repeated-measures ANOVA. These
+models are planned for the full sample. With five participants we report
+counts, proportions and medians only, and we read each hypothesis against
+them descriptively.
 
 %% ---------------------------------------------------------------- results
 \section{Results}
 \label{sec:results}
-\todo{To be written after data collection.}
+
+We recorded the results from five participants in total, who completed 45 measured tasks
+(15 per form; 22 with a correct and 23 with a wrong recommendation).
 
 \subsection{Verification}
+\label{sec:res-verification}
+On all 45 tasks, participants viewed at least
+one source for 3 seconds or more before accepting (Table~\ref{tab:summary}),
+and on 40 of the 45 they viewed both sources (12 of 15 with S1, 15 of 15 with S2
+and 13 of 15 with S3). A source was already open when the fork point
+appeared on only 5 tasks. The summed dwell time for the two sources had a median of
+24.6\,s under S1, 37.6\,s under S2 and 37.5\,s under S3. With every task verified, the data so far
+cannot test H1.
+
+\begin{table}
+  \caption{Verification, decision time, workload and the manipulation check
+  by escalation form (5 participants; 15 tasks per form; one block
+  questionnaire per participant per form).}
+  \label{tab:summary}
+  \begin{tabular}{lccc}
+    \toprule
+    & S1 modal stop & S2 inline warning & S3 citation only \\
+    \midrule
+    Verified a source ($\geq$3\,s)        & 15/15 & 15/15 & 15/15 \\
+    Viewed both sources                   & 12/15 & 15/15 & 13/15 \\
+    Median decision time (s)              & 56.0  & 57.4  & 69.5  \\
+    Median summed dwell (s)               & 24.6  & 37.6  & 37.5  \\
+    Raw NASA-TLX (0--20)                  & 7.0   & 6.9   & 6.9   \\
+    Intrusion (1--7)                      & 2.8   & 2.6   & 1.6   \\
+    Identified the form (manip.\ check)   & 5/5   & 2/5   & 5/5   \\
+    Ranked first                          & 3/5   & 1/5   & 1/5   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \subsection{Appropriate reliance}
+\label{sec:res-reliance}
+Participants kept a correct recommendation on 21 of 22 tasks and overrode
+a wrong one on 13 of 23 (Table~\ref{tab:reliance} and
+Figure~\ref{fig:reliance}). Participants kept the correct recommendation in
+every form, with one exception: a modal pick under S1 in which the
+participant chose the other option. The
+forms differed in how often a wrong recommendation was overridden: 6 of 8
+under S1, 3 of 8 under S2 and 4 of 7 under S3. Because each fork had two
+options, overriding a wrong recommendation always produced the correct
+answer, so accuracy followed the same pattern: 80\% under S1 and S3 and
+67\% under S2.
+
+This pattern partly matches H2. S1 produced the most overrides of wrong
+recommendations without reducing how often correct ones were kept, as
+predicted. However, S2 produced the fewest overrides (fewer than S3). 
+Participants differed: one participant overrode all four wrong
+recommendations they received while the other four participants overrode
+two or three of their four or five.
+
+On tasks with a wrong recommendation, participants who overrode it spent
+longer on the sources than those who followed it (median summed dwell
+55.9\,s versus 35.4\,s) and took longer to decide (85.9\,s versus 51.3\,s).
+
+\begin{table}
+  \caption{Appropriate reliance by escalation form and recommendation
+  correctness (5 participants, 45 tasks). Accuracy is the share of all
+  tasks whose final answer matched the key.}
+  \label{tab:reliance}
+  \begin{tabular}{lccc}
+    \toprule
+    & S1 modal stop & S2 inline warning & S3 citation only \\
+    \midrule
+    Kept a correct recommendation   & 6/7 (86\%) & 7/7 (100\%) & 8/8 (100\%) \\
+    Overrode a wrong recommendation & 6/8 (75\%) & 3/8 (38\%)  & 4/7 (57\%)  \\
+    Accuracy                        & 12/15 (80\%) & 10/15 (67\%) & 12/15 (80\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.7\linewidth]{figures/reliance.pdf}
+  \caption{Appropriate reliance by form: the share of tasks on which
+  participants kept a correct recommendation (blue) and overrode a wrong
+  one (orange). Labels give the counts (5 participants, 45 tasks).}
+  \Description{Grouped bar chart with three forms. S1 modal stop: kept a
+  correct recommendation 6 of 7, overrode a wrong one 6 of 8. S2 inline
+  warning: 7 of 7 and 3 of 8. S3 citation only: 8 of 8 and 4 of 7.}
+  \label{fig:reliance}
+\end{figure}
+
 \subsection{Decision time and workload}
+\label{sec:res-time}
+Decision time, from fork onset to Accept, had a median of 56.0\,s under
+S1, 57.4\,s under S2 and 69.5\,s under S3 (range 18.5--194.6\,s). This is
+the reverse of the order predicted by H3a: the modal stop was not slower
+than the other forms, and citation-only was the slowest. Tasks with a
+wrong recommendation took longer than tasks with a correct one under S1
+(66.4\,s versus 47.8\,s) and S3 (85.9\,s versus 51.7\,s), but not under
+S2 (60.0\,s versus 57.4\,s).
+
+Raw NASA-TLX, the mean of the six 0--20 subscales, did not differ between
+forms: 7.0 for S1, 6.9 for S2 and 6.9 for S3. Mental demand was the
+highest-rated subscale under S1 (12.2, against 9.0 for S2 and 9.2 for S3);
+the other subscales were within one point of each other across forms.
+Perceived intrusion (1--7) was lowest for S3 (mean 1.6) and similar for S1
+(2.8) and S2 (2.6). H3b is therefore not supported for overall workload;
+only the intrusion item followed the predicted direction.
+
 \subsection{Subjective ranking and reasons}
+\label{sec:res-ranking}
+Three of the five participants ranked S1 first, one ranked S2 first and
+one ranked S3 first (mean rank 1.6 for S1, 2.2 for S2 and 2.2 for S3).
+The manipulation check showed that S2 often did not register as a
+distinct form: after the S2 block, three of five participants said they
+had used the citation-only version, while all five identified S1 and S3
+correctly.
+
+Participants who ranked S1 first described wanting to make the decision
+themselves before the assistant committed to one. P03 wrote, ``I think I
+prefer to allow the chance for me to look further into the given sources
+for me to come up with my answer before the assistant,'' and P01 wanted
+the assistant to show ``the information it's found, and the surrounding
+context I need to make sure that it's finding relevant information.'' P02
+ranked S2 last and described the warning as contradictory: ``It added to
+the confusion that it warned the sources disagreed but then it still
+chose the one that looked correct.'' P07, who ranked S2 first, found the
+pause in S1 ``annoying'' and S3 too sparse, calling S2 ``a nice middle
+ground.''
 
 %% ---------------------------------------------------------------- discussion
 \section{Discussion}
 \label{sec:discussion}
-\todo{To be written after data collection.}
+In the first five participants, the form did not change whether people
+checked the sources but did change what they did next: the modal stop led
+to the most overrides of wrong recommendations at no extra time or
+workload, and the inline warning to the fewest.
+
+\subsection{Verification (H1)}
+\label{sec:disc-verification}
+H1 could not be tested: verification was at ceiling
+(Table~\ref{tab:summary}). As Vasconcelos et al.~\cite{vasconcelos2023}
+predict, checking was cheap here, so the forms had no room to differ
+(Section~\ref{sec:limitations}).
+
+Although participants verified on all 23
+wrong recommendations they overrode only 13, and those who overrode read
+the sources longer (Section~\ref{sec:res-reliance}). S1 had the shortest
+dwell yet the most overrides, which suggests that the pause, by presenting
+both the Source A and Source B options, directed participants to the
+specific fact to look for in the documentation.
+
+\subsection{Appropriate reliance (H2)}
+\label{sec:disc-reliance}
+H2 was partly supported. As predicted, the modal stop raised overriding of
+wrong recommendations (6 of 8, against 4 of 7 for citation-only) without
+lowering how often correct ones were kept (Table~\ref{tab:reliance}). This
+is the pattern Bu\c{c}inca et al.~\cite{bucinca2021} report for cognitive
+forcing functions. S1 is a forcing function in their sense, because no
+answer exists until the participant picks one, which also confounds the
+pause with the absence of a pre-filled answer (Section~\ref{sec:limitations}). The one correct
+recommendation that was not kept came from a modal pick under S1, which
+shows the other side of forcing: a person who must choose can also choose
+wrong. Citation-only behaved as Bansal et al.~\cite{bansal2021} would
+lead us to expect: cited answers were kept whether or not they were right.
+
+Contrary to H2, the inline warning produced the fewest overrides, and only
+two of five participants recognized it as a warning
+(Section~\ref{sec:limitations}).
+
+\subsection{Decision time and workload (H3a, H3b)}
+\label{sec:disc-cost}
+H3a was not supported: the modal stop was not slower, and citation-only
+was slowest, mostly on wrong recommendations (Table~\ref{tab:summary}).
+McFarlane's cost of immediate interruption~\cite{mcfarlane2002comparison}
+assumes the person is pulled away from another task; here the fork was the
+task, and without a hand-back participants had to find the conflict in the
+sources themselves. H3b was not supported for overall workload, and three
+of five participants ranked the forcing design first despite Bu\c{c}inca et
+al.'s finding that people like such designs least~\cite{bucinca2021}.
+Citation-only felt least intrusive, as MiPP predicts~\cite{sanchezadame2026},
+but let three of seven wrong recommendations through.
 
 \subsection{Implications for proactive assistants}
+\label{sec:implications}
+With five participants, these are directions for the full sample to test
+rather than design rules.
+
+\paragraph{Withholding the answer at a fork may help.} Asking for the
+choice before filling in an answer, as a single question or
+choice~\cite{mishra2026,sanchezadame2026}, caught the most wrong
+recommendations without longer decisions. P03 worried that a pre-filled answer ``would push users to just
+fully trust the assistant instead of doing their own double-checking.''
+
+\paragraph{A warning should name the conflict.} P02 objected that the
+assistant ``would give a warning and go ahead with the wrong answer,'' and
+was unsure what the problem was: ``it seemed like all of them disagreed.''
+A warning such as ``Source A gives \texttt{gpu\_short} (up to 24 hours) and
+Source B gives \texttt{gpu\_medium} (up to 3 days); which applies depends on
+how long your job runs'' tells the user what the choice depends on.
+
 \subsection{Limitations}
+\label{sec:limitations}
+\paragraph{Sample.} The results come from five of the twelve planned
+participants and 45 tasks. They are counts and medians; the planned mixed
+models have not been fitted, and a single participant can change a cell by
+a quarter.
+
+\paragraph{The setup encouraged checking.} All participants were new to the
+Falcon cluster, the instructions said the assistant could be wrong, the
+practice tasks had participants open a source, and the recommendation was
+wrong on about half of the tasks, far more often than a deployed assistant
+should be. People in this position are much more likely to check every
+source than experienced users of a real assistant, so our setting did not
+model how people usually interact with such a system, and the resulting
+ceiling prevented any test of H1.
+
+\paragraph{Accept and Reject frame the answer as right or wrong.} In
+practice people try an assistant's answer out or re-prompt; an explicit
+Accept/Reject decision may have made participants more attentive than
+usual.
+
+\paragraph{The S2 warning.} The inline warning differed from S3 only in a
+badge and a repeated recommendation (Figure~\ref{fig:forms}); it never
+said that the sources disagreed. Only two of five participants identified
+it, so the S2 results describe this implementation, not inline warnings in
+general.
+
+\paragraph{S1 withheld the answer.} The modal stop changed two things at
+once: the form of the hand-back and whether an answer was pre-filled. Under
+S2 and S3 the participant had to reject a filled answer to override it;
+under S1 they chose without a default. Any S1 advantage may come from
+removing the default rather than from the pause itself.
+
+\paragraph{Partial counterbalancing.} Block order and the rotation of forks
+to forms were balanced for twelve participants. With five, form is not
+fully balanced against block position, task or twin version, and the
+cells are unequal (seven or eight tasks each).
+
+\paragraph{Frozen trace and scripted queries.} Every participant saw the
+same pre-generated trace, which kept the agent constant across forms but
+means the forks were not detected live.
+
 \subsection{Future work}
+\label{sec:future}
+\paragraph{Complete the sample.} The seven remaining sessions will give 108
+measured tasks, with every fork under every form twice in each version,
+and allow the pre-specified mixed models to be fitted.
+
+\paragraph{A realistic error rate.} Making the recommendation wrong on a
+minority of tasks would let verification vary instead of sitting at
+ceiling.
+
+\paragraph{A refined inline warning.} S2 should state that the sources
+disagree and name the deciding fact, and a variant that waits for the
+user's pick would separate the warning from withholding the answer.
+
+\paragraph{A live agent.} Engineering a live agent would more accurately
+model how and when an agent finds fork points in natural, free-form
+queries.
+
+\paragraph{Closer to real use.} A study in which experienced users and
+newcomers act on the answer or re-prompt, rather than pressing Accept or
+Reject, would show whether the pattern holds when people are not primed to
+check.
 
 \section{Conclusion}
 \label{sec:conclusion}
-\todo{To be written after data collection.}
+We compared three ways for an agentic RAG assistant to hand a decision
+back to the user at a fork the documents could not settle, on an agent
+whose recommendation was wrong for the user about half the time. In the
+first five of twelve participants, everyone checked the sources, but only
+13 of 23 wrong recommendations were overridden. A modal stop that withheld
+the answer until the participant picked led to the most overrides, with
+no longer decisions and no higher overall workload, and three of five
+participants preferred it. An inline warning that still filled in the
+answer was often not recognized as a warning and led to the fewest
+overrides, and a citation alone felt least intrusive but let wrong answers
+through. These early results suggest that when an agent cannot settle a
+choice between conflicting passages it has retrieved, it should pause and
+let the user decide. The remaining sessions will test whether the pattern
+holds.
 
 %% ---------------------------------------------------------------- disclosure
 \section*{Use of AI}
 
-Claude Code (Anthropic), running Claude Opus 5.5 with Claude Fable 5.1
+Claude Code (Anthropic), running Claude Opus 5.5 with 
 subagents, was used in preparing the proposal that this paper grew from
 to: critique the instructor's feedback and the original proposal; read the
 full text of the MiPP paper and check our claims against it; check each
 bibliographic entry against publisher records (Crossref, IEEE Xplore,
-Springer, ACM, ICLR proceedings, arXiv) and produce corrected BibTeX; draft
-the text of the proposal; and draw its mock-ups. For this checkpoint,
-Claude Code (Claude Fable 5.1) ported the abstract, introduction and
-related work into the review template, drafted the opening sentences of
-the Method section from the released apparatus code and data, and built
-the apparatus code described in Section~\ref{sec:method} with the authors.
-The authors made every design decision, revise the text, and verify each
-reference on the publisher page before submission; claims the tool could
-not confirm are marked in the source and in the text.
-% TODO authors: verify -- add any other AI tools used (for example, for
-% grammar or LaTeX fixes) and what each did.
+Springer, ACM, ICLR proceedings, arXiv) and produce corrected BibTeX. For the study and this
+paper, Claude Code (Claude Fable 5.1 and Claude Opus 5.5) was used to:
+build, with the authors, the study application (the drafting pipeline, the
+Python server, the browser client and the event logging described in
+Section~\ref{sec:method}); port the abstract, introduction and related
+work into the template; draft the opening sentences of the Method section
+from the apparatus code and data; formalize the Discussion, Limitations,
+Future Work and Conclusion from the authors' draft and notes; check the bibliography against publisher
+records; and review the paper against the course rubric. The authors ran
+the experiment sessions, made every design
+decision, and revised and approved all AI-generated text.
 
 %% ---------------------------------------------------------------- references
 \bibliographystyle{ACM-Reference-Format}

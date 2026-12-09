@@ -117,13 +117,17 @@ def upsert_session(row):
 
 _agent_lock = threading.Lock()  # one model call stream at a time keeps outputs deterministic
 _state = {}
+_state_lock = threading.Lock()  # the server is threaded: load once, and never expose a half-filled cache
 
 
 def _data():
     if not _state:
-        _state["pages"] = {p["page_id"]: p for p in read_jsonl(PAGES_FILE)}
-        _state["chunks"] = {c["chunk_id"]: c for c in read_jsonl(CHUNKS_FILE)}
-        _state["qa"] = read_jsonl(QA_ANNOTATED)
+        with _state_lock:
+            if not _state:
+                loaded = {"pages": {p["page_id"]: p for p in read_jsonl(PAGES_FILE)},
+                          "chunks": {c["chunk_id"]: c for c in read_jsonl(CHUNKS_FILE)},
+                          "qa": read_jsonl(QA_ANNOTATED)}
+                _state.update(loaded)
     return _state
 
 
