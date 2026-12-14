@@ -6,7 +6,8 @@ Members: Coen Petto (coenp@colostate.edu), Cameron Suess (camsuess@colostate.edu
 
 ### Final project
 * Paper: [`Assets/paper/main.pdf`](Assets/paper/main.pdf) (LaTeX source in [`Assets/paper/`](Assets/paper/))
-* Demo video (final system): FINAL_VIDEO_LINK
+* Demo video (final system): https://youtu.be/2XJyW6hR7KI
+* Earlier prototype demo (Checkpoint 3): https://youtu.be/wayJk7t3mRk
 * Overleaf (read-only): https://www.overleaf.com/read/jrrsqpgrjsmw#c44e63
 
 ### Checkpoint videos
