@@ -93,8 +93,8 @@ acceptance of AI recommendations whether or not they are right.
 Bu\c{c}inca et al.~\cite{bucinca2021} showed that cognitive forcing
 functions reduce overreliance but are the designs people like least.
 Vasconcelos et al.~\cite{vasconcelos2023} modeled verification as a
-cost--benefit choice: people check the AI only when checking is cheap
-relative to the task. The practical question is therefore not whether to
+cost--benefit choice: people engage with the AI when the benefit outweighs
+the cost, for example when checking is cheap relative to the task. The practical question is therefore not whether to
 show sources but how to hand the decision back at the moment it is needed.
 
 Agentic RAG architectures describe such a moment. Mishra et
@@ -103,8 +103,8 @@ agent pauses execution to request disambiguation when it cannot resolve a
 choice itself. S\'anchez-Adame and Mendoza~\cite{sanchezadame2026} supply
 a contract, Minimal Proactivity Policies (MiPP), for how a system-initiated
 pause should be expressed, and tested three initiation forms in a
-within-subjects study of $n{=}48$, but on a system that was never wrong,
-so checking the source could not change any outcome. This paper asks what
+within-subjects study of $n{=}48$, but on scripted scenarios in which no
+initiation was wrong, so checking the source could not change any outcome. This paper asks what
 neither line has answered:
 
 \begin{quote}
@@ -155,19 +155,21 @@ to task breakpoints reduced frustration and reaction time~\cite{iqbal2008},
 and people who were interrupted finished their work faster but reported
 more stress and workload~\cite{mark2008}.
 Horvitz~\cite{horvitz1999} framed mixed initiative decision-theoretically:
-initiate only when the expected utility of acting exceeds the cost of
-interrupting, and use dialogue to resolve uncertainty. Read against this
+initiate only when the expected utility of acting exceeds that of not
+acting, weighing the cost of bothering the user, and use dialogue to
+resolve uncertainty. Read against this
 work, and as our own interpretation, a modal stop is closest to
 McFarlane's immediate method, an inline warning to a negotiated one, and a
-provenance-only answer does not interrupt at all. In these studies the
-interruption carried no fallible content; what they leave open is whether
+provenance-only answer does not interrupt at all. In the interruption
+studies the interruption carried no fallible content; what they leave open is whether
 the coordination method also changes the accuracy of the decision the
 interruption asks the person to make.
 
 \subsection{Reliance on AI advice}
-Work at CHI, CSCW and IUI studies what people do with an AI recommendation
-that may be wrong. Lee and See~\cite{leesee2004} defined appropriate
-reliance as trust that matches what the automation can actually do, and
+Work at CHI, CSCW, IUI and FAccT studies what people do with an AI
+recommendation that may be wrong. Lee and See~\cite{leesee2004} argued
+that appropriate reliance depends on trust calibrated to what the
+automation can actually do, and
 Lai et al.~\cite{lai2023} map the design space of empirical studies of
 human--AI decision making. Bansal et al.~\cite{bansal2021} found no complementary
 gain from explanations, which raised acceptance regardless of correctness.
@@ -179,11 +181,12 @@ al.~\cite{kocielnik2019} showed that setting users' expectations about an
 imperfect AI changed how acceptable they found its errors.
 Bu\c{c}inca et al.~\cite{bucinca2021} showed that forcing engagement before
 the AI's answer is accepted reduces overreliance at a subjective cost.
-Vasconcelos et al.~\cite{vasconcelos2023} showed across five studies that
-explanations help only when they lower the cost of verifying relative to
-the task. Schemmer et al.~\cite{schemmer2023} define appropriateness of
-reliance in two dimensions: following the AI when it is right and
-overriding it when it is wrong. M\"ohle et al.~\cite{mohle2026} found in a
+Vasconcelos et al.~\cite{vasconcelos2023} showed that explanations reduce
+overreliance when they lower the cost of verifying relative to the task,
+and that higher rewards for accuracy also reduce it. Schemmer et
+al.~\cite{schemmer2023} define appropriateness of reliance in two
+dimensions, relative AI reliance and relative self-reliance, measured
+against an initial unaided decision. M\"ohle et al.~\cite{mohle2026} found in a
 judge--advisor study that a stated accuracy level shifted self-reported
 trust more when the reasoning was convincing, while actual accuracy was
 never varied. We take from this that self-report is a weak proxy for
@@ -198,8 +201,8 @@ found that the level of proactivity of a dialogue strategy changed users'
 trust in the system. Opinions on proactive smart speakers diverge
 widely~\cite{reicherts2021}, their acceptance depends on the circumstances
 of the interruption~\cite{wei2021,zargham2022}, and Oh et
-al.~\cite{oh2024} found that users preferred a voice assistant that asked
-before acting over one that assumed. Amershi et al.'s guidelines for
+al.~\cite{oh2024} found in a Wizard-of-Oz study that users wanted a
+proactive voice assistant to ask before acting rather than assume. Amershi et al.'s guidelines for
 human--AI interaction~\cite{amershi2019} likewise ask a system to
 disambiguate with the user when it is unsure of the user's goal. None of
 these studies varies how a fallible recommendation is handed back.
@@ -213,13 +216,13 @@ that when inputs are missing or ambiguous the system should ``defer,
 downgrade to an indirect channel, or remain silent.'' MiPP's $n{=}48$
 study compared a reactive baseline with three policy families (direct
 alert, confirmatory prompt, indirect entry) on productivity scenarios; the
-quieter families reduced perceived intrusion, and removing the
-confirmatory cue worsened intrusion, timing, trust and willingness. Three
-features of that study define the gap we address. Each condition bundled a
-family with its own trigger and scenario, so forms were not compared at the
-same decision points. Every initiation was correct by construction, so
-verification had no consequence and the families differed on it by at most
-six points. Its verification measure is anchored to an initiation, so
+quieter families reduced perceived intrusion, and removing the signaling
+cue from confirmatory prompts worsened intrusion, timing, trust and
+willingness. Three features of that study define the gap we address. Each
+family had its own eligibility trigger and scenario type, so forms were not
+compared at identical decision points. No scripted initiation was wrong,
+so verification had no consequence, and the families differed on objective
+verification by at most six points. Its verification measure is anchored to an initiation, so
 it is undefined when nothing is announced. We anchor verification to the
 task. MiPP calls its contract domain-agnostic and names per-scenario
 designs with real workloads as future work.
@@ -228,10 +231,10 @@ C5 also creates a tension that our design tests. In MiPP, silence means
 non-initiation: when the inputs that describe the user's situation are
 missing, the system does not initiate. Our agent is answering a query it
 was asked, so the move it can decline to initiate is the hand-back at the
-fork, and the fact it lacks is exactly the kind C5 names, a fact about the
-user. The provenance-only form is therefore non-initiation in C5's sense:
+fork, and the fact it lacks, a fact about the user, is a missing input of
+the kind C5 covers. The provenance-only form is therefore non-initiation in C5's sense:
 the assistant answers and cites but does not raise the fork. In MiPP's
-setting that default is safe because nothing is lost by staying quiet;
+productivity scenarios staying quiet presumably costs little;
 here it means quietly applying a recommendation that is wrong for this
 user.
 
@@ -251,9 +254,9 @@ October 2026; we cite it only for its description of the pattern, which
 peer-reviewed work supports outside agentic
 RAG~\cite{horvitz1999,amershi2019,aliannejadi2019,zamani2020}. Ravi and Sindhgatta~\cite{ravi2025}
 evaluated a RAG assistant for equity research with 50 financial
-professionals and report that source attribution and highlighting
-substantially improved self-reported trust and understanding, whereas
-confidence scores alone did not.
+professionals and report that highlighting the source passages
+significantly improved self-reported trust and understanding, whereas
+confidence scores did not significantly raise trust.
 Their measures are self-report, the system is not agentic, and nothing
 interrupts mid-task; a cited answer with named sources is the current
 practice that our provenance-only condition reproduces. A citation is also
@@ -262,7 +265,7 @@ statements from generative search engines were not fully supported by the
 sources they cited. Information retrieval has studied the alternative of
 asking: clarifying questions improve retrieval in conversational
 search~\cite{aliannejadi2019} and can be generated for web
-queries~\cite{zamani2020}, but this work evaluates retrieval quality, not
+queries~\cite{zamani2020}, but this work evaluates retrieval or question quality, not
 whether people catch a wrong answer. Chakraborti et
 al.~\cite{chakraborti2019} showed that people use an agent's explanation of
 its plan to reconcile the agent's model of the task with their own, which
@@ -287,8 +290,8 @@ Section~\ref{sec:method} and replayed identically to every participant.
 Interruption research tells us how coordination method changes disruption
 when the interruption is not fallible. Reliance research tells us how
 forcing engagement changes overreliance in single-shot decisions. MiPP
-tells us how an initiation should be expressed, on a system that is never
-wrong. No study we are aware of has fixed the decision points of a fallible
+tells us how an initiation should be expressed, in scenarios where no
+initiation was wrong. No study we are aware of has fixed the decision points of a fallible
 agent, varied only the form in which it hands a decision back mid-task,
 and measured whether people verify and rely appropriately, and at what
 cost.
@@ -461,9 +464,9 @@ and the raw dwell time per source, following (final value equal to
 the recommendation; under S1, a modal pick of the recommended option
 counted as following), accuracy (final value equal to the key) and decision
 time (fork-point onset to Accept). After each block an instrument screen
-collected raw NASA-TLX~\cite{hart1988,hart2006}, a single perceived-intrusion item (``How
-intrusive was the assistant's interruption?'', 1--7, the item used in
-MiPP-Eval, kept for comparability with MiPP), and a manipulation check
+collected raw NASA-TLX~\cite{hart1988,hart2006}, a single 1--7 perceived-intrusion item as
+in MiPP-Eval (our wording: ``How intrusive was the assistant's
+interruption?''), kept for comparability with MiPP, and a manipulation check
 asking which form the participant had just used (paused and asked, warned
 but continued, or cited only), and at the end of the
 session a screen collected a ranking of the three forms with a free-text
@@ -473,21 +476,22 @@ reason.
 \label{sec:analysis}
 We predicted that verification would be ordered S1 $>$ S2 $>$ S3 (H1),
 because designs that force engagement before an answer can be accepted
-raise engagement with the evidence~\cite{bucinca2021} and an immediate
+are designed to make people engage with the evidence~\cite{bucinca2021}
+and an immediate
 interruption is handled most promptly~\cite{mcfarlane2002comparison};
 that overriding a wrong recommendation would be higher under S1 and S2
 than under S3 while following a correct one would not differ (H2, a Form
 $\times$ Correctness interaction), because forcing functions reduce
-overreliance~\cite{bucinca2021} whereas a cited answer alone raises
-acceptance regardless of correctness~\cite{bansal2021}, scored on the two
-dimensions of appropriate reliance that Schemmer et al.\ define, keeping a
-correct recommendation and overriding a wrong one~\cite{schemmer2023}; that
-decision time would be ordered S1 $>$ S2 $>$ S3 (H3a), because an
-immediate interruption costs the interrupted task the
-most~\cite{mcfarlane2002comparison} and checking a source is a time cost
+overreliance~\cite{bucinca2021} whereas explanations, which a citation
+resembles, raise acceptance regardless of correctness~\cite{bansal2021},
+scored on two dimensions adapted from Schemmer et al.\ (without an initial
+unaided decision), keeping a correct recommendation and overriding a wrong
+one~\cite{schemmer2023}; that decision time would be ordered S1 $>$ S2 $>$
+S3 (H3a), because immediate interruption made people make more mistakes and
+be less effective overall~\cite{mcfarlane2002comparison} and checking a source is a time cost
 people weigh~\cite{vasconcelos2023}; and that perceived workload would
 follow the same order (H3b), because forcing functions are rated as more
-effortful~\cite{bucinca2021} and quieter initiations as less
+complex and less preferred~\cite{bucinca2021} and quieter initiations as less
 intrusive~\cite{sanchezadame2026}. Task-level outcomes (H1, H2, H3a) were
 analyzed with logistic mixed models with fixed effects of form,
 correctness, their interaction and block position, and random intercepts
@@ -652,15 +656,17 @@ specific fact to look for in the documentation.
 \label{sec:disc-reliance}
 H2 was partly supported. As predicted, the modal stop raised overriding of
 wrong recommendations (6 of 8, against 4 of 7 for citation-only) without
-lowering how often correct ones were kept (Table~\ref{tab:reliance}). This
-is the pattern Bu\c{c}inca et al.~\cite{bucinca2021} report for cognitive
-forcing functions. S1 is a forcing function in their sense, because no
+lowering how often correct ones were kept (Table~\ref{tab:reliance}). The
+rise in overriding matches what Bu\c{c}inca et al.~\cite{bucinca2021}
+report: cognitive forcing functions reduced overreliance on incorrect
+suggestions. S1 is a forcing function in their sense, because no
 answer exists until the participant picks one, which also confounds the
 pause with the absence of a pre-filled answer (Section~\ref{sec:limitations}). The one correct
 recommendation that was not kept came from a modal pick under S1, which
 shows the other side of forcing: a person who must choose can also choose
-wrong. Citation-only behaved as Bansal et al.~\cite{bansal2021} would
-lead us to expect: cited answers were kept whether or not they were right.
+wrong. Citation-only came closest to what Bansal et al.~\cite{bansal2021}
+would lead us to expect: every correct cited answer was kept, but so were
+three of seven wrong ones.
 
 Contrary to H2, the inline warning produced the fewest overrides, and only
 two of five participants recognized it as a warning
@@ -676,7 +682,8 @@ task, and without a hand-back participants had to find the conflict in the
 sources themselves. H3b was not supported for overall workload, and three
 of five participants ranked the forcing design first despite Bu\c{c}inca et
 al.'s finding that people like such designs least~\cite{bucinca2021}.
-Citation-only felt least intrusive, as MiPP predicts~\cite{sanchezadame2026},
+Citation-only felt least intrusive, consistent with MiPP's finding that its
+quietest form, indirect entry, was least intrusive~\cite{sanchezadame2026},
 but let three of seven wrong recommendations through.
 
 \subsection{Implications for proactive assistants}
@@ -685,8 +692,9 @@ With five participants, these are directions for the full sample to test
 rather than design rules.
 
 \paragraph{Withholding the answer at a fork may help.} Asking for the
-choice before filling in an answer, as a single question or
-choice~\cite{mishra2026,sanchezadame2026}, caught the most wrong
+choice before filling in an answer, a pause for
+disambiguation~\cite{mishra2026} expressed as a single question or
+choice~\cite{sanchezadame2026}, caught the most wrong
 recommendations without longer decisions. P03 worried that a pre-filled answer ``would push users to just
 fully trust the assistant instead of doing their own double-checking.''
 
