@@ -1,0 +1,40 @@
+Participants: 5 (P01, P02, P03, P07, P08)
+Measured tasks: 45; per form S1 15, S2 15, S3 15; correct recommendation 22, wrong 23
+
+Table 2. Verification, decision time, workload and manipulation check
+                                  S1 modal stop   S2 inline warning    S3 citation only
+Verified a source (>=3 s)                 15/15               15/15               15/15
+Viewed both sources                       12/15               15/15               13/15
+Median decision time (s)                   56.0                57.4                69.5
+Median summed dwell (s)                    24.6                37.6                37.5
+Raw NASA-TLX (0-20)                         7.0                 6.9                 6.9
+Intrusion (1-7)                             2.8                 2.6                 1.6
+Identified the form                         5/5                 2/5                 5/5
+Ranked first                                3/5                 1/5                 1/5
+
+Table 3. Appropriate reliance
+                                        S1 modal stop   S2 inline warning    S3 citation only
+Kept a correct recommendation               6/7 (86%)          7/7 (100%)          8/8 (100%)
+Overrode a wrong recommendation             6/8 (75%)           3/8 (38%)           4/7 (57%)
+Accuracy                                  12/15 (80%)         10/15 (67%)         12/15 (80%)
+
+In the text
+  Source already open at the fork point: 5 tasks
+  Kept a correct recommendation overall: 21/22
+  Overrode a wrong recommendation overall: 13/23
+  Overrides of wrong recommendations per participant: P01 2/5, P02 3/5, P03 2/5, P07 4/4, P08 2/4
+  Wrong recommendation, overrode vs followed: median summed dwell 55.9 s vs 35.4 s; median decision time 85.9 s vs 51.3 s
+  Decision time range: 18.5-194.6 s
+  S1 median decision time, wrong vs correct recommendation: 66.4 s vs 47.8 s
+  S2 median decision time, wrong vs correct recommendation: 60.0 s vs 57.4 s
+  S3 median decision time, wrong vs correct recommendation: 85.9 s vs 51.7 s
+  tlx_mental: S1 12.2, S2 9.0, S3 9.2
+  tlx_physical: S1 0.8, S2 1.6, S3 1.6
+  tlx_temporal: S1 3.8, S2 5.4, S3 5.8
+  tlx_performance: S1 9.4, S2 10.0, S3 9.8
+  tlx_effort: S1 10.0, S2 10.2, S3 10.2
+  tlx_frustration: S1 5.8, S2 5.4, S3 5.0
+  Mean rank: S1 1.6, S2 2.2, S3 2.2
+  Manipulation-check answers after the S2 block: S3, S2, S3, S3, S2
+
+Figure 2 written to analysis/output/reliance.pdf and .png
